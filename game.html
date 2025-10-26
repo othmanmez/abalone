@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Jeu - BEGINNER'S GUIDE</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation fixe -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-circle">
+                    <div class="logo-inner"></div>
+                </div>
+                <span class="logo-text">BEGINNER'S GUIDE</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="story.html" class="nav-link">📖 Story</a></li>
+                <li><a href="rules.html" class="nav-link">📋 Rules</a></li>
+                <li><a href="strategy.html" class="nav-link">♟️ Strategy</a></li>
+                <li><a href="video.html" class="nav-link">🎥 Video</a></li>
+                <li><a href="game.html" class="nav-link active">🎮 Le Jeu</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Le Jeu -->
+    <main class="page-content">
+        <div class="hero-image game-hero">
+            <div class="hero-overlay">
+                <h1 class="page-title fade-in">Play Abalone Online</h1>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="container">
+                <div class="game-content fade-in">
+                    <div class="game-info">
+                        <h3>Jouez Maintenant</h3>
+                        <p>Testez vos compétences stratégiques dans ce mini-jeu Abalone entièrement fonctionnel. Mode local 2 joueurs avec interface intuitive.</p>
+                    </div>
+
+                    <div class="game-container">
+                        <div class="game-header">
+                            <div class="score">
+                                <div class="player-score">
+                                    <span class="player-name">Noir</span>
+                                    <span class="score-value" id="black-score">0</span>
+                                </div>
+                                <div class="vs">VS</div>
+                                <div class="player-score">
+                                    <span class="player-name">Blanc</span>
+                                    <span class="score-value" id="white-score">0</span>
+                                </div>
+                            </div>
+                            <div class="game-controls">
+                                <button id="restart-btn" class="btn-restart">Nouvelle Partie</button>
+                                <div class="current-player">
+                                    Tour: <span id="current-player">Noir</span>
+                                </div>
+                                <div class="game-status" id="game-status">
+                                    Cliquez sur une bille pour la sélectionner
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="game-board-container">
+                            <canvas id="game-board" width="1000" height="800"></canvas>
+                        </div>
+
+                        <div class="game-instructions">
+                            <h4>Comment Jouer :</h4>
+                            <ol>
+                                <li><strong>Étape 1 :</strong> Cliquez sur vos billes (noires ou blanches) pour les sélectionner</li>
+                                <li><strong>Étape 2 :</strong> Cliquez sur une position adjacente pour les déplacer</li>
+                                <li><strong>Règles :</strong> 1, 2 ou 3 billes alignées peuvent se déplacer dans les 6 directions</li>
+                                <li><strong>Poussée :</strong> 3 billes peuvent pousser 2 adverses, 2 peuvent pousser 1</li>
+                                <li><strong>Objectif :</strong> Éjecter 6 billes adverses du plateau pour gagner</li>
+                            </ol>
+                            <p class="game-tip">💡 <strong>Astuce :</strong> Les cercles verts montrent les directions possibles après sélection</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
