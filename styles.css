@@ -559,6 +559,40 @@ body {
     border: 2px solid rgba(255, 255, 255, 0.1);
 }
 
+/* Abalone Image */
+.abalone-image-container {
+    display: flex;
+    justify-content: center;
+    margin: 3rem 0;
+    padding: 2rem;
+}
+
+.abalone-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+}
+
+.abalone-image:hover {
+    transform: scale(1.02);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* Responsive pour l'image Abalone */
+@media (max-width: 768px) {
+    .abalone-image-container {
+        margin: 2rem 0;
+        padding: 1rem;
+    }
+    
+    .abalone-image {
+        border-radius: 10px;
+    }
+}
+
 @keyframes logoFloat {
     0%, 100% {
         transform: translateY(0px);

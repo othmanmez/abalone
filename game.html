@@ -25,7 +25,7 @@
                 <li><a href="rules.html" class="nav-link">📋 Rules</a></li>
                 <li><a href="strategy.html" class="nav-link">♟️ Strategy</a></li>
                 <li><a href="video.html" class="nav-link">🎥 Video</a></li>
-                <li><a href="game.html" class="nav-link active">🎮 Le Jeu</a></li>
+                <li><a href="game.html" class="nav-link active">🎮 Game</a></li>
             </ul>
             <div class="hamburger">
                 <span class="bar"></span>
@@ -47,30 +47,30 @@
             <div class="container">
                 <div class="game-content fade-in">
                     <div class="game-info">
-                        <h3>Jouez Maintenant</h3>
-                        <p>Testez vos compétences stratégiques dans ce mini-jeu Abalone entièrement fonctionnel. Mode local 2 joueurs avec interface intuitive.</p>
+                        <h3>Now it's your turn !</h3>
+                        <p>You know the rules, the strategies and the aim. You're ready to play, think and win !</p>
                     </div>
 
                     <div class="game-container">
                         <div class="game-header">
                             <div class="score">
                                 <div class="player-score">
-                                    <span class="player-name">Noir</span>
+                                    <span class="player-name">Black</span>
                                     <span class="score-value" id="black-score">0</span>
                                 </div>
                                 <div class="vs">VS</div>
                                 <div class="player-score">
-                                    <span class="player-name">Blanc</span>
+                                    <span class="player-name">White</span>
                                     <span class="score-value" id="white-score">0</span>
                                 </div>
                             </div>
                             <div class="game-controls">
-                                <button id="restart-btn" class="btn-restart">Nouvelle Partie</button>
+                                <button id="restart-btn" class="btn-restart">New Game</button>
                                 <div class="current-player">
-                                    Tour: <span id="current-player">Noir</span>
+                                    Turn: <span id="current-player">Black</span>
                                 </div>
                                 <div class="game-status" id="game-status">
-                                    Cliquez sur une bille pour la sélectionner
+                                    Click on your marbles to select them
                                 </div>
                             </div>
                         </div>
@@ -80,15 +80,32 @@
                         </div>
 
                         <div class="game-instructions">
-                            <h4>Comment Jouer :</h4>
+                            <h4>How to Play :</h4>
                             <ol>
-                                <li><strong>Étape 1 :</strong> Cliquez sur vos billes (noires ou blanches) pour les sélectionner</li>
-                                <li><strong>Étape 2 :</strong> Cliquez sur une position adjacente pour les déplacer</li>
-                                <li><strong>Règles :</strong> 1, 2 ou 3 billes alignées peuvent se déplacer dans les 6 directions</li>
-                                <li><strong>Poussée :</strong> 3 billes peuvent pousser 2 adverses, 2 peuvent pousser 1</li>
-                                <li><strong>Objectif :</strong> Éjecter 6 billes adverses du plateau pour gagner</li>
+                                <li><strong>Selection :</strong> Click on 1, 2 or 3 of your marbles to select them (yellow border)</li>
+                                <li><strong>Deselection :</strong> Click again on a selected marble to deselect it</li>
+                                <li><strong>Movement :</strong> Click on a position to move your marbles</li>
+                                <li><strong>Movement types :</strong>
+                                    <ul>
+                                        <li><strong>INLINE (chain direction) :</strong> Aligned marbles move in the direction of their alignment</li>
+                                        <li><strong>BROADSIDE (parallel) :</strong> Marbles move all in the same direction in parallel</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Directions :</strong> All marbles can move in all directions (6 directions)</li>
+                                <li><strong>Pushing (Numerical superiority) :</strong> 
+                                    <ul>
+                                        <li>3 marbles can push up to 2 opponent marbles</li>
+                                        <li>2 marbles can push up to 1 opponent marble</li>
+                                        <li>1 marble can only move (no pushing)</li>
+                                        <li>Opponent marbles retreat one space</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Victory :</strong> Eject 6 opponent marbles off the board to win !</li>
                             </ol>
-                            <p class="game-tip">💡 <strong>Astuce :</strong> Les cercles verts montrent les directions possibles après sélection</p>
+                            <p class="game-tip">💡 <strong>Mechanism :</strong> 
+                                Select your marbles → The game automatically detects the movement type (INLINE/BROADSIDE) → 
+                                <span style="color: #FF0000;">● Red</span> = Push with numerical superiority !
+                            </p>
                         </div>
                     </div>
                 </div>
