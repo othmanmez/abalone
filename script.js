@@ -3,21 +3,29 @@ document.addEventListener('DOMContentLoaded', function() {
     // Navigation
     const navLinks = document.querySelectorAll('.nav-link');
     const hamburger = document.querySelector('.hamburger');
-    const navMenu = document.querySelector('.nav-menu');
+    const navbar = document.querySelector('.navbar');
 
     // Menu hamburger mobile
-    if (hamburger && navMenu) {
+    if (hamburger && navbar) {
         hamburger.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
+            navbar.classList.toggle('active');
             hamburger.classList.toggle('active');
         });
 
         // Fermer le menu mobile en cliquant sur un lien
         navLinks.forEach(link => {
             link.addEventListener('click', () => {
-                navMenu.classList.remove('active');
+                navbar.classList.remove('active');
                 hamburger.classList.remove('active');
             });
+        });
+
+        // Fermer le menu quand on clique à l'extérieur
+        document.addEventListener('click', (e) => {
+            if (!navbar.contains(e.target) && !hamburger.contains(e.target)) {
+                navbar.classList.remove('active');
+                hamburger.classList.remove('active');
+            }
         });
     }
 
@@ -30,14 +38,17 @@ document.addEventListener('DOMContentLoaded', function() {
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.style.animationDelay = '0.2s';
-                entry.target.classList.add('fade-in');
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
             }
         });
     }, observerOptions);
 
     // Observer tous les éléments avec la classe fade-in
     document.querySelectorAll('.fade-in').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
         observer.observe(el);
     });
 
